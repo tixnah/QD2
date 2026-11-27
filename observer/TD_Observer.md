@@ -8,7 +8,7 @@ Le sujet ne connaît ses observateurs qu'à travers une interface commune (`Obse
 
 Ce patron est très utile dès qu'un changement d'état doit se propager à un nombre variable d'objets sans les coupler entre eux : interfaces graphiques (un modèle notifie plusieurs vues), systèmes d'événements, ou ici, un feu de circulation qui doit informer plusieurs véhicules de son changement d'état.
 
-![Diagramme UML du patron Observer](../src/observer/diag_observer.png)
+![Diagramme UML du patron Observer](diag_observer.png)
 
 Exemple du Observer dans un contexte de gestion de feu de circulation :
 
@@ -154,6 +154,14 @@ En vous appuyant sur le code fourni, associez chaque classe à son rôle dans le
 - quelle classe joue le rôle de l'observateur concret (*ConcreteObserver*) ?
 - quelle méthode déclenche la notification de tous les observateurs ?
 
+**Réponse :**
+
+- `Subject` joue le rôle du sujet abstrait : il conserve la liste des observateurs et fournit les méthodes pour les attacher, les détacher et les notifier.
+- L'interface `Observer` joue le rôle de l'observateur abstrait. Elle définit la méthode `update()`.
+- `TrafficLight` est le sujet concret (*ConcreteSubject*). Sa méthode `changeState()` met à jour l'état du feu et déclenche la notification.
+- `Car` est l'observateur concret (*ConcreteObserver*) : elle implémente `Observer` et définit sa réaction dans `update()`.
+- `changeState()` déclenche donc la notification à la suite d'un changement d'état ; `notifyObservers()` parcourt ensuite les observateurs et appelle `update()` sur chacun.
+
 ### 2. Ajouter un piéton
 
 Sans modifier `Subject.java`, `TrafficLight.java`, `TrafficLightState.java` ni `Observer.java`, créez une nouvelle classe `Pieton` qui implémente `Observer`. Un piéton doit réagir différemment d'une voiture face au même changement d'état :
@@ -169,6 +177,8 @@ Créez un ou plusieurs `Pieton` dans `Main.java` et attachez-les au `TrafficLigh
 ### 4. Question de réflexion
 
 `TrafficLight` n'a eu besoin d'aucune modification pour prendre en compte les piétons. Pourquoi ? Quel principe de conception cela illustre-t-il, déjà rencontré dans le TD sur le patron Template Method ?
+
+**Réponse :** `TrafficLight` notifie les objets via `Subject`, qui ne connaît que l'interface `Observer`. Comme `Pieton`, tout comme `Car`, implémente cette interface et fournit sa propre méthode `update()`, il peut être ajouté à la liste des observateurs sans modifier `TrafficLight`. C'est le **polymorphisme** : chaque objet réagit selon sa classe concrète lorsqu'on appelle `update()`. Cela illustre aussi le principe *ouvert/fermé* : on peut ajouter un nouveau type d'observateur sans modifier le code existant du sujet.
 
 ## Résultat attendu
 

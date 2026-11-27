@@ -1,3 +1,7 @@
+/* Compiler avec : 
+    javac observer/Car.java
+*/
+
 package observer;
 
 // Car.java

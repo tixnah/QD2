@@ -1,3 +1,7 @@
+/* Compiler avec : 
+    javac observer/Pieton.java
+*/
+
 package observer;
 
 // Pieton.java

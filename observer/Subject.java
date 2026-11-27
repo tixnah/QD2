@@ -1,6 +1,10 @@
+/* Compiler avec : 
+    javac observer/Subject.java
+*/
+
 package observer;
 
-// Subject.java
+// Subject.java 
 import java.util.ArrayList;
 import java.util.List;
 

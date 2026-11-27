@@ -1,3 +1,7 @@
+/* Compiler avec : 
+    javac observer/TrafficLightState.java
+*/
+
 package observer;
 
 // TrafficLightState.java
