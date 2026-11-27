@@ -1,3 +1,8 @@
+/* Compiler avec : 
+    javac singleton/ConfigurationManager.java
+*/
+
+
 package singleton;
 
 // Singleton : garantit qu'une seule instance de cette classe existe

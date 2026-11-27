@@ -1,3 +1,8 @@
+/* Compiler/Executer avec : 
+    javac singleton/Main.java
+    java singleton.Main
+*/
+
 package singleton;
 
 public class Main {
