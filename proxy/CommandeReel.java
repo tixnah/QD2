@@ -1,3 +1,7 @@
+/* Compiler avec : 
+    javac proxy/CommandeReel.java
+*/
+
 package proxy;
 
 // Fichier CommandeReel.java

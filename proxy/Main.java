@@ -1,4 +1,9 @@
-package proxy;// Fichier CommandeProxyTest.java
+/* Compiler/Executer avec : 
+	javac proxy/Main.java
+	java proxy.Main
+*/
+
+package proxy;
 
 import java.util.ArrayList;
 import java.util.List;

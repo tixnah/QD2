@@ -1,3 +1,7 @@
+/* Compiler avec : 
+    javac proxy/ICommande.java
+*/
+
 package proxy;
 
 // Fichier ICommande.java

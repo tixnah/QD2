@@ -1,3 +1,7 @@
+/* Compiler avec : 
+    javac proxy/CommandeProxy.java
+*/
+
 package proxy;
 
 // Fichier CommandeProxy.java
