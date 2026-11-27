@@ -66,7 +66,7 @@ public abstract class Commande {
 ```java
 public class CommandeFrance extends Commande {
 	protected void calculeTva() {
-		montantTva = montantHt * 0.196;
+		montantTva = montantHt * 0.20;
 	}
 }
 ```
@@ -76,7 +76,7 @@ public class CommandeFrance extends Commande {
 ```java
 public class CommandeLuxembourg extends Commande {
 	protected void calculeTva() {
-		montantTva = montantHt * 0.15;
+		montantTva = montantHt * 0.17;
 	}
 }
 ```
@@ -112,6 +112,12 @@ En vous appuyant sur le code fourni, associez chaque classe à son rôle dans le
 - quelle méthode joue le rôle de la méthode gabarit (*templateMethod*) ?
 - quelles classes jouent le rôle des classes concrètes (*ConcreteClass*) ?
 
+**Réponse :**
+
+- La classe abstraite (*AbstractClass*) est `Commande`. Elle contient le comportement commun aux commandes ainsi que la définition abstraite de `calculeTva()`.
+- La méthode gabarit (*templateMethod*) est `calculeMontantTtc()`. Elle appelle `calculeTva()` puis calcule `montantTtc = montantHt + montantTva`.
+- Les classes concrètes (*ConcreteClass*) sont `CommandeFrance` et `CommandeLuxembourg`. Elles redéfinissent la méthode abstraite `calculeTva()` en appliquant respectivement une TVA de 20 % et de 17 %.
+
 ### 2. Étendre le patron
 
 Sans modifier `Commande.java` ni `Utilisateur.java`, ajoutez une nouvelle classe `CommandeBelgique` gérant un taux de TVA de 21 %. Vérifiez que le patron Template Method permet cet ajout sans toucher au code existant.
@@ -124,15 +130,17 @@ La méthode `main()` répète la même séquence d'instructions (`setMontantHt`,
 
 Pourquoi est-il possible de manipuler des objets `CommandeFrance`, `CommandeLuxembourg` et `CommandeBelgique` de manière uniforme dans la boucle de `Utilisateur.java`, sans jamais tester leur type concret ? Quel principe de programmation orientée objet cela illustre-t-il ?
 
+**Réponse :** Les trois classes héritent de `Commande`, donc chaque objet concret peut être stocké dans une variable de type `Commande` et traité de la même façon dans la boucle. Lors de l'appel à `calculeMontantTtc()`, la méthode `calculeTva()` redéfinie dans la classe concrète de l'objet est appelée automatiquement. Cela illustre le **polymorphisme** (liaison dynamique) : une même interface permet d'exécuter un comportement adapté à chaque type concret, sans vérifier son type.
+
 ## Résultat attendu
 
 ```
 Commande
 Montant HT 10000.0
-Montant TTC 11960.0
+Montant TTC 12000.0
 Commande
 Montant HT 10000.0
-Montant TTC 11500.0
+Montant TTC 11700.0
 Commande
 Montant HT 10000.0
 Montant TTC 12100.0

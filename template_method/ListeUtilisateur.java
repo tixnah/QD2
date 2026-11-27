@@ -1,3 +1,7 @@
+/* Compiler avec : 
+	javac template_method/ListeUtilisateur.java
+*/
+
 package template_method;
 
 import java.util.ArrayList;

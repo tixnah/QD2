@@ -1,3 +1,7 @@
+/* Compiler avec : 
+	javac template_method/Commande.java
+*/
+
 package template_method;
 
 public abstract class Commande {
